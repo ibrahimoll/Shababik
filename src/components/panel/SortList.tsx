@@ -11,8 +11,10 @@ export type SortItem = { id: string; label: string; sub?: string; image?: string
 const HOLD_MS = { touch: 280, mouse: 120 };
 /** Moving further than this before the row lifts means the visitor is scrolling, not grabbing. */
 const SLOP_PX = 8;
-/** Auto-scroll when dragging within this distance of the top / bottom of the screen. */
-const EDGE_PX = 90;
+/** Auto-scroll when dragging within this distance of the top / bottom of the visible area. */
+const EDGE_PX = 130;
+/** Fastest auto-scroll, in pixels per frame. */
+const MAX_SPEED = 28;
 
 type Press = { x: number; y: number; timer: number };
 type Drag = { id: string; grabY: number; offset: number; y: number };
@@ -107,8 +109,14 @@ export function SortList({
     const tick = () => {
       const d = drag.current;
       if (!d) return;
-      const bottomEdge = window.innerHeight - EDGE_PX - 70; // above the save bar / phone tab bar
-      const speed = d.y < EDGE_PX ? -Math.ceil((EDGE_PX - d.y) / 6) : d.y > bottomEdge ? Math.ceil((d.y - bottomEdge) / 6) : 0;
+      // measure what covers the screen: phone top bar above, save bar / tab bar below
+      const top = document.querySelector(".topbar-mobile")?.getBoundingClientRect().bottom ?? 0;
+      const covers = [...document.querySelectorAll(".sort-save, .tabbar")].map((e) => e.getBoundingClientRect().top).filter((t) => t > window.innerHeight * 0.6 && t < window.innerHeight);
+      const bottom = Math.min(window.innerHeight, ...covers);
+      const topEdge = Math.max(0, top) + EDGE_PX;
+      const bottomEdge = bottom - EDGE_PX;
+      const step = (dist: number) => Math.min(MAX_SPEED, Math.ceil(dist / 4));
+      const speed = d.y < topEdge ? -step(topEdge - d.y) : d.y > bottomEdge ? step(d.y - bottomEdge) : 0;
       if (speed) {
         window.scrollBy(0, speed);
         place(true);
