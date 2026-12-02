@@ -54,6 +54,24 @@ export default async function ArrangePage({
         </div>
       ) : (
         <>
+          <section className="card arrange-card" aria-labelledby="arrange-categories">
+            <div>
+              <h2 id="arrange-categories">Category order</h2>
+              <p className="muted small">
+                Sets the order of the category buttons in “Featured Creations” and of the collections on your website.
+              </p>
+            </div>
+            <SortList
+              key={categories.map((c) => c.id).join(",")}
+              action={saveCategoryOrder}
+              items={categories.map((c) => ({
+                id: c.id,
+                label: c.name,
+                sub: `${count(c.id)} ${count(c.id) === 1 ? "product" : "products"}`,
+              }))}
+            />
+          </section>
+
           <section className="card arrange-card" aria-labelledby="arrange-products">
             <div>
               <h2 id="arrange-products">Product order</h2>
@@ -116,24 +134,6 @@ export default async function ArrangePage({
             ) : (
               <p className="muted">No products yet.</p>
             )}
-          </section>
-
-          <section className="card arrange-card" aria-labelledby="arrange-categories">
-            <div>
-              <h2 id="arrange-categories">Category order</h2>
-              <p className="muted small">
-                Sets the order of the category buttons in “Featured Creations” and of the collections on your website.
-              </p>
-            </div>
-            <SortList
-              key={categories.map((c) => c.id).join(",")}
-              action={saveCategoryOrder}
-              items={categories.map((c) => ({
-                id: c.id,
-                label: c.name,
-                sub: `${count(c.id)} ${count(c.id) === 1 ? "product" : "products"}`,
-              }))}
-            />
           </section>
         </>
       )}
