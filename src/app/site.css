@@ -580,3 +580,26 @@ a.contact-card:hover { border-color: var(--accent); }
   .card-wa { width: 38px; height: 38px; top: 8px; inset-inline-end: 8px; }
   .badge { top: 8px; inset-inline-start: 8px; font-size: 10px; padding: 5px 9px; }
 }
+
+/* ---------- Product detail panel (tap a card) ---------- */
+.card-open { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
+.card-open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius); }
+.card-options, .card-list, .opt-hint { position: relative; z-index: 2; } /* the card's own controls stay above the tap area (.card-wa already is) */
+.pd {
+  width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 22px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(14, 30, 56, .35); overflow: auto;
+}
+.pd::backdrop { background: rgba(14, 30, 56, .55); }
+.pd-inner { position: relative; }
+.pd-close {
+  position: absolute; z-index: 3; top: 12px; inset-inline-end: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, .95); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+.pd-photo { position: relative; aspect-ratio: 1 / 1; max-height: 58dvh; width: 100%; background: var(--sand); }
+.pd-body { padding: 18px 20px 22px; display: grid; gap: 10px; }
+.pd-body h3 { font-size: 26px; line-height: 1.2; margin: 0; }
+.pd-desc { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.pd .product-foot { margin-top: 4px; }
+.pd .card-actions { margin-top: 4px; grid-template-columns: 1fr auto; align-items: center; }
+.pd .card-options, .pd .opt-hint { grid-column: 1 / -1; }
+.pd .card-wa { position: static; width: 44px; height: 44px; }

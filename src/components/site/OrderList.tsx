@@ -73,7 +73,9 @@ export function CardActions({
   greet,
   link,
   locale,
+  group = id,
 }: {
+  group?: string;
   id: string;
   name: string;
   price: string;
@@ -105,7 +107,7 @@ export function CardActions({
           <legend className="sr-only">{t.choose}</legend>
           {options.map((o, i) => (
             <label key={o.label} className="opt">
-              <input type="radio" name={`opt-${id}`} checked={choice === i} onChange={() => { setChoice(i); setNeedChoice(false); }} />
+              <input type="radio" name={`opt-${group}`} checked={choice === i} onChange={() => { setChoice(i); setNeedChoice(false); }} />
               <span>{o.label}{o.price && <b>{o.price}</b>}</span>
             </label>
           ))}

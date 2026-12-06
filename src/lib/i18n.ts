@@ -47,6 +47,8 @@ interface Dict {
   footerLine: (loc: string) => string;
   unavailableBadge: string;
   notAvailable: string;
+  details: (p: string) => string;
+  close: string;
   askWhatsApp: string;
   askAboutAria: (p: string) => string;
   askForPrice: string;
@@ -142,6 +144,8 @@ const en: Dict = {
   footerLine: (loc: string) => `Handmade with care in ${loc}.`,
   unavailableBadge: "Currently Unavailable",
   notAvailable: "Not available right now",
+  details: (p) => `More about ${p}`,
+  close: "Close",
   askWhatsApp: "Ask on WhatsApp",
   askAboutAria: (p: string) => `Ask about ${p} on WhatsApp`,
   askForPrice: "Ask for Price",
@@ -291,6 +295,8 @@ const ar: Dict = {
   footerLine: (loc) => `مصنوع يدوياً بعناية في ${loc}.`,
   unavailableBadge: "غير متوفّر حالياً",
   notAvailable: "غير متوفّر الآن",
+  details: (p) => `تفاصيل ${p}`,
+  close: "إغلاق",
   askWhatsApp: "اسأل عبر واتساب",
   askAboutAria: (p) => `اسأل عن ${p} عبر واتساب`,
   askForPrice: "اسأل عن السعر",
