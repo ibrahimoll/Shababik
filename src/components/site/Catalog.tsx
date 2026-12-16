@@ -33,8 +33,7 @@ export function Catalog({
   const greet = greetingName(business, locale, shortName(business.name));
   const productsHref = home === "/" ? "/products" : `${home}/products`;
   const active = categories.find((c) => c.slug === activeSlug);
-  const used = new Set(products.map((p) => p.category_id));
-  const visibleCats = categories.filter((c) => used.has(c.id) || c.image_url);
+  const visibleCats = categories;
   const catName = new Map(categories.map((c) => [c.id, c.name]));
   const q = query.trim().slice(0, 80);
   const catNames = new Map(rawCategories.map((c) => [c.id, [c.name, c.name_ar ?? ""]]));
