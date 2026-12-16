@@ -12,9 +12,9 @@ const HOLD_MS = { touch: 280, mouse: 120 };
 /** Moving further than this before the row lifts means the visitor is scrolling, not grabbing. */
 const SLOP_PX = 8;
 /** Auto-scroll when dragging within this distance of the top / bottom of the visible area. */
-const EDGE_PX = 130;
+const EDGE_PX = 105;
 /** Fastest auto-scroll, in pixels per frame. */
-const MAX_SPEED = 28;
+const MAX_SPEED = 42;
 
 type Press = { x: number; y: number; timer: number };
 type Drag = { id: string; grabY: number; offset: number; y: number };
@@ -223,7 +223,7 @@ export function SortList({
               {it.sub && <span className="muted small">{it.sub}</span>}
             </div>
             <div className="sort-actions">
-              <button type="button" className="pbtn pbtn-ghost sort-btn hide-xs-flex" onClick={() => move(i, 0)} disabled={i === 0} aria-label={`Move ${it.label} to the top`} title="Move to top">
+              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, 0)} disabled={i === 0} aria-label={`Move ${it.label} to the top`} title="Move to top">
                 Top
               </button>
               <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label={`Move ${it.label} up`} title="Move up">
@@ -232,7 +232,7 @@ export function SortList({
               <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, i + 1)} disabled={i === items.length - 1} aria-label={`Move ${it.label} down`} title="Move down">
                 <Icon name="arrow" size={18} className="rot-down" />
               </button>
-              <button type="button" className="pbtn pbtn-ghost sort-btn hide-xs-flex" onClick={() => move(i, items.length - 1)} disabled={i === items.length - 1} aria-label={`Move ${it.label} to the bottom`} title="Move to bottom">
+              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, items.length - 1)} disabled={i === items.length - 1} aria-label={`Move ${it.label} to the bottom`} title="Move to bottom">
                 Bottom
               </button>
             </div>
@@ -243,7 +243,7 @@ export function SortList({
 
       <div className={`sort-save${changed ? " is-changed" : ""}`}>
         <span className="muted small">
-          {changed ? "You have unsaved changes." : "Press and hold a row to drag it, or use the arrows."}
+          {changed ? "You have unsaved changes." : "Choose the position number to jump directly, or press and hold a row to drag it."}
         </span>
         <div className="sort-save-actions">
           {changed && (
