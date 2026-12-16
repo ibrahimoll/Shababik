@@ -118,7 +118,7 @@
 .link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
 .empty { color: var(--muted); padding: 32px 0; }
 
-/* ---------- Collections ---------- */
+/* ---------- Collections: 2 × 2 pages, swipe horizontally ---------- */
 .collections {
   display: flex; gap: 14px; margin-top: 26px; overflow-x: auto; overflow-y: hidden;
   padding: 2px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin;
@@ -127,9 +127,13 @@
 .collections::-webkit-scrollbar { height: 6px; }
 .collections::-webkit-scrollbar-thumb { background: var(--aqua); border-radius: 999px; }
 .collections::-webkit-scrollbar-track { background: var(--aqua-soft); border-radius: 999px; }
+.collection-page {
+  flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto); align-content: start; gap: 14px; scroll-snap-align: start;
+}
 .collection {
-  flex: 0 0 72%; max-width: 230px; scroll-snap-align: start;
-  display: grid; text-decoration: none; color: var(--ink); background: var(--paper);
+  min-width: 0; max-width: none; display: grid; align-content: start;
+  text-decoration: none; color: var(--ink); background: var(--paper);
   border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 10px 14px; gap: 2px;
   transition: transform .2s, box-shadow .2s;
 }
@@ -436,6 +440,7 @@ a.contact-card:hover { border-color: var(--accent); }
 
 /* ---------- Breakpoints ---------- */
 @media (min-width: 560px) {
+  .collection-page { flex-basis: min(100%, 490px); }
   .site .wrap { padding-inline: 28px; }
   .product-grid { gap: 16px; }
   .ctas .btn { flex: 0 0 auto; }
@@ -443,15 +448,12 @@ a.contact-card:hover { border-color: var(--accent); }
   .btn-wa-header { width: auto; padding: 0 16px !important; }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .collection { flex-basis: 200px; }
 }
 @media (min-width: 900px) {
   .main-nav { display: flex; }
   .hero { grid-template-columns: 1.05fr .95fr; gap: 56px; padding-block: 64px 80px; }
   .hero-art { min-height: 500px; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .collections { gap: 18px; }
-  .collection { flex-basis: 190px; }
   .custom-cta { grid-template-columns: 1fr auto; padding: 52px 56px; }
   .about { grid-template-columns: .9fr 1.1fr; gap: 72px; }
   .about-art { margin-inline: 0; }
