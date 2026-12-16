@@ -51,9 +51,8 @@ export function Storefront({
 
   const collections = categories
     .map((c) => ({ ...c, items: products.filter((p) => p.category_id === c.id) }))
-    // show a collection when it has products or its own cover photo
-    .filter((c) => c.items.length > 0 || c.image_url)
-    .slice(0, 12);
+    // show every collection that has products or its own cover photo
+    .filter((c) => c.items.length > 0 || c.image_url);
 
   const steps = [
     { icon: "heart" as const, title: t.steps[0][0], text: t.steps[0][1] },
@@ -85,7 +84,7 @@ export function Storefront({
             </div>
           </div>
 
-                    <div className="hero-art">
+          <div className="hero-art">
             <div className="window window-main">
               <Image
                 src="/hero/hero-main.png"
