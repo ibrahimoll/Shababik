@@ -49,10 +49,10 @@ export function Storefront({
   const wa = business.whatsapp_number;
   const place = business.location || (isAr ? "لبنان" : "Lebanon");
 
-  const collections = categories
-    .map((c) => ({ ...c, items: products.filter((p) => p.category_id === c.id) }))
-    // show every collection that has products or its own cover photo
-    .filter((c) => c.items.length > 0 || c.image_url);
+  const collections = categories.map((c) => ({
+    ...c,
+    items: products.filter((p) => p.category_id === c.id),
+  }));
 
   const steps = [
     { icon: "heart" as const, title: t.steps[0][0], text: t.steps[0][1] },
