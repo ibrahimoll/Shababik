@@ -7,14 +7,14 @@ import { Thumb } from "./Thumb";
 
 export type SortItem = { id: string; label: string; sub?: string; image?: string | null };
 
-/** How long to press before a row lifts (a quick swipe still scrolls the page on a phone). */
-const HOLD_MS = { touch: 280, mouse: 120 };
-/** Moving further than this before the row lifts means the visitor is scrolling, not grabbing. */
-const SLOP_PX = 8;
-/** Auto-scroll when dragging within this distance of the top / bottom of the visible area. */
-const EDGE_PX = 105;
-/** Fastest auto-scroll, in pixels per frame. */
-const MAX_SPEED = 42;
+/** Shorter hold so dragging starts sooner on touchscreens. */
+const HOLD_MS = { touch: 180, mouse: 80 };
+/** Allow a little finger movement while the hold is registering. */
+const SLOP_PX = 12;
+/** Start auto-scrolling sooner when dragging near either screen edge. */
+const EDGE_PX = 155;
+/** Maximum auto-scroll speed, in pixels per animation frame. */
+const MAX_SPEED = 90;
 
 type Press = { x: number; y: number; timer: number };
 type Drag = { id: string; grabY: number; offset: number; y: number };
@@ -36,7 +36,6 @@ export function SortList({
   action: (fd: FormData) => Promise<void>;
   fields?: Record<string, string>;
   showThumbs?: boolean;
-  /** draw a line after this many items, e.g. "only the first 10 show on the homepage" */
   cutoff?: number;
   cutoffLabel?: string;
 }) {
@@ -86,7 +85,6 @@ export function SortList({
     el.style.transform = `translateY(${d.offset}px)`;
   }, []);
 
-  // after a swap the row's slot moved: re-place it so it stays under the finger
   useLayoutEffect(() => {
     if (drag.current) place(false);
   }, [items, place]);
@@ -105,17 +103,15 @@ export function SortList({
 
   useEffect(() => {
     let frame = 0;
-    // while dragging near the top / bottom edge, scroll the page so long lists are easy
     const tick = () => {
       const d = drag.current;
       if (!d) return;
-      // measure what covers the screen: phone top bar above, save bar / tab bar below
       const top = document.querySelector(".topbar-mobile")?.getBoundingClientRect().bottom ?? 0;
       const covers = [...document.querySelectorAll(".sort-save, .tabbar")].map((e) => e.getBoundingClientRect().top).filter((t) => t > window.innerHeight * 0.6 && t < window.innerHeight);
       const bottom = Math.min(window.innerHeight, ...covers);
       const topEdge = Math.max(0, top) + EDGE_PX;
       const bottomEdge = bottom - EDGE_PX;
-      const step = (dist: number) => Math.min(MAX_SPEED, Math.ceil(dist / 4));
+      const step = (dist: number) => Math.min(MAX_SPEED, Math.ceil(dist / 2));
       const speed = d.y < topEdge ? -step(topEdge - d.y) : d.y > bottomEdge ? step(d.y - bottomEdge) : 0;
       if (speed) {
         window.scrollBy(0, speed);
@@ -127,7 +123,7 @@ export function SortList({
     const onMove = (e: PointerEvent) => {
       const p = press.current;
       if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > SLOP_PX) {
-        window.clearTimeout(p.timer); // moved before the hold finished: it's a scroll
+        window.clearTimeout(p.timer);
         press.current = null;
       }
       if (drag.current) {
@@ -135,7 +131,6 @@ export function SortList({
         place(true);
       }
     };
-    // stop the page from scrolling under the finger while a row is lifted
     const onTouchMove = (e: TouchEvent) => {
       if (drag.current) e.preventDefault();
     };
@@ -161,7 +156,7 @@ export function SortList({
 
   const onPointerDown = (e: React.PointerEvent<HTMLLIElement>, id: string) => {
     if (e.button !== 0 || drag.current) return;
-    if ((e.target as HTMLElement).closest("button, select, a, input")) return; // buttons keep working
+    if ((e.target as HTMLElement).closest("button, select, a, input")) return;
     const el = e.currentTarget;
     const startY = e.clientY;
     const timer = window.setTimeout(() => {
@@ -199,13 +194,12 @@ export function SortList({
             }}
             className={`sort-row${dragId === it.id ? " is-dragging" : ""}`}
             onPointerDown={(e) => onPointerDown(e, it.id)}
-            onContextMenu={(e) => e.preventDefault()} // a long press shouldn't open the phone's menu
+            onContextMenu={(e) => e.preventDefault()}
             title="Press and hold to drag"
           >
             <span className="sort-grip" aria-hidden="true">
               <Icon name="menu" size={16} />
             </span>
-            {/* tap the number to jump straight to a position (handy for long lists on a phone) */}
             <select
               className="sort-pos"
               value={i + 1}
@@ -223,18 +217,10 @@ export function SortList({
               {it.sub && <span className="muted small">{it.sub}</span>}
             </div>
             <div className="sort-actions">
-              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, 0)} disabled={i === 0} aria-label={`Move ${it.label} to the top`} title="Move to top">
-                Top
-              </button>
-              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label={`Move ${it.label} up`} title="Move up">
-                <Icon name="arrow" size={18} className="rot-up" />
-              </button>
-              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, i + 1)} disabled={i === items.length - 1} aria-label={`Move ${it.label} down`} title="Move down">
-                <Icon name="arrow" size={18} className="rot-down" />
-              </button>
-              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, items.length - 1)} disabled={i === items.length - 1} aria-label={`Move ${it.label} to the bottom`} title="Move to bottom">
-                Bottom
-              </button>
+              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, 0)} disabled={i === 0} aria-label={`Move ${it.label} to the top`} title="Move to top">Top</button>
+              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, i - 1)} disabled={i === 0} aria-label={`Move ${it.label} up`} title="Move up"><Icon name="arrow" size={18} className="rot-up" /></button>
+              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, i + 1)} disabled={i === items.length - 1} aria-label={`Move ${it.label} down`} title="Move down"><Icon name="arrow" size={18} className="rot-down" /></button>
+              <button type="button" className="pbtn pbtn-ghost sort-btn" onClick={() => move(i, items.length - 1)} disabled={i === items.length - 1} aria-label={`Move ${it.label} to the bottom`} title="Move to bottom">Bottom</button>
             </div>
           </li>
           </Fragment>
@@ -247,9 +233,7 @@ export function SortList({
         </span>
         <div className="sort-save-actions">
           {changed && (
-            <button type="button" className="pbtn pbtn-ghost" onClick={() => setItems(initial)}>
-              Undo
-            </button>
+            <button type="button" className="pbtn pbtn-ghost" onClick={() => setItems(initial)}>Undo</button>
           )}
           <SubmitButton disabled={!changed} pendingText="Saving…">
             <Icon name="check" size={18} /> Save Order
