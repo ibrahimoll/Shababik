@@ -85,7 +85,7 @@ const stroke: Record<string, React.ReactNode> = {
   ),
   star: <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" />,
   eyeOff: <path d="M9.9 4.2A10 10 0 0 1 12 4c7 0 10 8 10 8a17 17 0 0 1-2.2 3.3M6.6 6.6A17 17 0 0 0 2 12s3 8 10 8a9.7 9.7 0 0 0 5.4-1.6M2 2l20 20M9.9 9.9a3 3 0 0 0 4.2 4.2" />,
-  menu: <path d="M3 6h18M3 12h18M3 18h18" />,
+  menu: <path d="M3 6h18M3 12h18M3 18h18" />,\n  close: <path d="m6 6 12 12M18 6 6 18" />,
   mail: (
     <>
       <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
