@@ -29,19 +29,19 @@ export function LangToggle({ locale, label, ariaLabel }: { locale: Locale; label
 
 
 /** Compact, accessible navigation for tablet and mobile headers. */
-export function MobileNav({ items, label }: { items: { href: string; label: string }[]; label: string }) {
+export function MobileNav({ items, label, closeLabel }: { items: { href: string; label: string }[]; label: string; closeLabel: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button
         type="button"
         className={`mobile-nav-trigger${open ? " is-open" : ""}`}
-        aria-label={open ? "Close navigation" : label}
+        aria-label={open ? closeLabel : label}
         aria-expanded={open}
         aria-controls="mobile-site-nav"
         onClick={() => setOpen((value) => !value)}
       >
-        <Icon name={open ? "eyeOff" : "menu"} size={21} />
+        <Icon name={open ? "close" : "menu"} size={21} />
       </button>
       <nav id="mobile-site-nav" className={`mobile-site-nav${open ? " is-open" : ""}`} aria-label={label} aria-hidden={!open}>
         {items.map((item) => (
