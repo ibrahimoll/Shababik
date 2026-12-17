@@ -106,18 +106,13 @@ export function Storefront({
                         <span className="collection-name">{catLabel(c)}</span>
                         {secondary && <span className="collection-ar" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>{secondary}</span>}
                         <span className="collection-count">{c.items.length ? t.pieces(c.items.length) : t.comingSoon}</span>
+                        {collectionPages.length > 1 && <span className="collection-swipe-indicator" aria-hidden="true"><Icon name="arrow" size={16} /></span>}
                       </Link>
                     );
                   })}
                 </div>
               ))}
             </div>
-            {collectionPages.length > 1 && (
-              <div className="collection-scroll-hint" aria-label={isAr ? "اسحب لرؤية المزيد من التصنيفات" : "Swipe to see more categories"}>
-                <span>{isAr ? "اسحب لاكتشاف المزيد" : "Swipe to explore"}</span>
-                <Icon name="arrow" size={18} className="flip-rtl" />
-              </div>
-            )}
           </section>
         )}
         <section className="section wrap" id="products" aria-labelledby="featured-title">
