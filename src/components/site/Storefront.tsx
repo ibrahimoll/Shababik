@@ -32,7 +32,6 @@ export function Storefront({
   const productsHref = home === "/" ? "/products" : `${home}/products`;
   const catLabel = (c: Category) => (isAr ? c.name_ar || c.name : c.name);
   const catName = new Map(categories.map((c) => [c.id, catLabel(c)]));
-  // homepage showcase: 10 for "All" and 10 per category, in the order set on Admin → Arrange
   const FEATURED_LIMIT = 10;
   const { all: featured, byCategory } = showcase(products, categories, FEATURED_LIMIT);
   const card = (p: Product, i: number) => ({
@@ -53,8 +52,6 @@ export function Storefront({
     ...c,
     items: products.filter((p) => p.category_id === c.id),
   }));
-
-  // Four categories per horizontal page, arranged as a 2 × 2 grid.
   const collectionPages = Array.from(
     { length: Math.ceil(collections.length / 4) },
     (_, page) => collections.slice(page * 4, page * 4 + 4),
@@ -70,63 +67,32 @@ export function Storefront({
     <div className="site" lang={locale} dir={isAr ? "rtl" : "ltr"}>
       <a href="#main" className="skip-link">{t.skip}</a>
       <SiteHeader business={business} home={home} locale={locale} />
-
       <main id="main">
-        {/* HERO */}
         <section className="hero wrap">
           <div className="hero-copy">
             <p className="kicker">{t.handmadeIn(place)}</p>
             <h1>{business.hero_title || t.heroTitle}</h1>
             <p className="hero-desc">{business.hero_description || t.heroDesc}</p>
             <div className="ctas">
-              <a className="btn btn-dark" href="#products">
-                {t.viewProducts} <Icon name="arrow" size={17} className="flip-rtl" />
-              </a>
-              {wa && (
-                <a className="btn btn-outline" href={waLink(wa, t.wa.general(greet))} target="_blank" rel="noopener noreferrer">
-                  <Icon name="whatsapp" size={17} /> {t.orderWhatsApp}
-                </a>
-              )}
+              <a className="btn btn-dark" href="#products">{t.viewProducts} <Icon name="arrow" size={17} className="flip-rtl" /></a>
+              {wa && <a className="btn btn-outline" href={waLink(wa, t.wa.general(greet))} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={17} /> {t.orderWhatsApp}</a>}
             </div>
           </div>
-
           <div className="hero-art">
             <div className="window window-main">
-              <Image
-                src="/hero/hero-main.png"
-                alt={t.heroAlt}
-                fill
-                priority
-                sizes="(max-width: 900px) 80vw, 440px"
-                className="cover-img"
-              />
+              <Image src="/hero/hero-main.png" alt={t.heroAlt} fill priority sizes="(max-width: 900px) 80vw, 440px" className="cover-img" />
             </div>
           </div>
         </section>
-
-        {/* SEARCH */}
         <div className="wrap home-search">
           <SearchBox action={productsHref} label={t.search.label} placeholder={t.search.placeholder} button={t.search.button} />
-          {collections.length > 0 && (
-            <p className="search-hints">
-              <span>{t.search.try}</span>
-              {collections.slice(0, 4).map((c) => (
-                <Link key={c.id} href={`${productsHref}?category=${c.slug}`}>{catLabel(c)}</Link>
-              ))}
-            </p>
-          )}
+          {collections.length > 0 && <p className="search-hints"><span>{t.search.try}</span>{collections.slice(0, 4).map((c) => <Link key={c.id} href={`${productsHref}?category=${c.slug}`}>{catLabel(c)}</Link>)}</p>}
         </div>
-
-        {/* COLLECTIONS */}
         {collections.length > 0 && (
           <section className="section wrap" id="collections" aria-labelledby="collections-title">
             <p className="kicker">{t.collectionsKicker}</p>
             <h2 id="collections-title">{t.collectionsTitle}</h2>
-            <p className="lead">
-              {t.collectionsLead[0]}
-              <span lang="ar" dir="rtl" className="ar-inline">شبّاك</span>
-              {t.collectionsLead[1]}
-            </p>
+            <p className="lead">{t.collectionsLead[0]}<span lang="ar" dir="rtl" className="ar-inline">شبّاك</span>{t.collectionsLead[1]}</p>
             <div className="collections" aria-label={isAr ? "تصفّح التصنيفات أفقيًا" : "Browse categories horizontally"}>
               {collectionPages.map((page, pageIndex) => (
                 <div className="collection-page" key={pageIndex}>
@@ -136,13 +102,9 @@ export function Storefront({
                     const secondary = isAr ? (c.name_ar ? c.name : null) : c.name_ar;
                     return (
                       <Link key={c.id} href={`${productsHref}?category=${c.slug}`} className="collection">
-                        <div className="collection-photo">
-                          <ProductImage src={cover} alt={catLabel(c)} index={i + 1} sizes="(max-width: 640px) 50vw, 230px" />
-                        </div>
+                        <div className="collection-photo"><ProductImage src={cover} alt={catLabel(c)} index={i + 1} sizes="(max-width: 640px) 50vw, 230px" /></div>
                         <span className="collection-name">{catLabel(c)}</span>
-                        {secondary && (
-                          <span className="collection-ar" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>{secondary}</span>
-                        )}
+                        {secondary && <span className="collection-ar" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>{secondary}</span>}
                         <span className="collection-count">{c.items.length ? t.pieces(c.items.length) : t.comingSoon}</span>
                       </Link>
                     );
@@ -150,148 +112,28 @@ export function Storefront({
                 </div>
               ))}
             </div>
+            {collectionPages.length > 1 && (
+              <div className="collection-scroll-hint" aria-label={isAr ? "اسحب لرؤية المزيد من التصنيفات" : "Swipe to see more categories"}>
+                <span>{isAr ? "اسحب لرؤية المزيد" : "Swipe to see more"}</span>
+                <Icon name="arrow" size={18} className={isAr ? "" : ""} />
+              </div>
+            )}
           </section>
         )}
-
-        {/* FEATURED */}
         <section className="section wrap" id="products" aria-labelledby="featured-title">
-          <div className="section-head">
-            <div>
-              <p className="kicker">{t.featuredKicker}</p>
-              <h2 id="featured-title">{t.featuredTitle}</h2>
-            </div>
-            {products.length > featured.length && (
-              <Link href={productsHref} className="link-arrow">
-                {t.viewAll} <Icon name="arrow" size={16} className="flip-rtl" />
-              </Link>
-            )}
-          </div>
-          {featured.length ? (
-            <FeaturedFilter
-              tabs={featuredTabs}
-              all={featured.map(card)}
-              allLabel={t.all}
-              ariaLabel={t.filterAria}
-              prevLabel={isAr ? "المنتجات السابقة" : "Previous products"}
-              nextLabel={isAr ? "المنتجات التالية" : "Next products"}
-            />
-          ) : (
-            <p className="empty">{t.featuredEmpty}</p>
-          )}
+          <div className="section-head"><div><p className="kicker">{t.featuredKicker}</p><h2 id="featured-title">{t.featuredTitle}</h2></div>{products.length > featured.length && <Link href={productsHref} className="link-arrow">{t.viewAll} <Icon name="arrow" size={16} className="flip-rtl" /></Link>}</div>
+          {featured.length ? <FeaturedFilter tabs={featuredTabs} all={featured.map(card)} allLabel={t.all} ariaLabel={t.filterAria} prevLabel={isAr ? "المنتجات السابقة" : "Previous products"} nextLabel={isAr ? "المنتجات التالية" : "Next products"} /> : <p className="empty">{t.featuredEmpty}</p>}
         </section>
-
-        {/* CUSTOM ORDER */}
         <section className="wrap" id="custom" aria-labelledby="custom-title">
-          <div className="custom-cta">
-            <div>
-              <h2 id="custom-title">{t.customTitle}</h2>
-              <p>{t.customText}</p>
-            </div>
-            {wa && (
-              <a className="btn btn-light" href={waLink(wa, t.wa.custom(greet))} target="_blank" rel="noopener noreferrer">
-                <Icon name="whatsapp" size={18} /> {t.customButton}
-              </a>
-            )}
-          </div>
+          <div className="custom-cta"><div><h2 id="custom-title">{t.customTitle}</h2><p>{t.customText}</p></div>{wa && <a className="btn btn-light" href={waLink(wa, t.wa.custom(greet))} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> {t.customButton}</a>}</div>
         </section>
-
-        {/* ABOUT */}
         <section className="section wrap about" id="about" aria-labelledby="about-title">
-          <div className="about-art reveal">
-            <div className="about-photo">
-              <Image
-                src="/about/about-studio.png"
-                alt="Hands pressing dried flowers into aqua resin at a workbench with blue ceramics"
-                fill
-                sizes="(max-width: 900px) 90vw, 460px"
-                className="cover-img"
-              />
-            </div>
-            <div className="about-stamp" aria-hidden="true">
-              <span>{t.madeByHand}</span>
-              <b lang="ar" dir="rtl">{business.arabic_name || short}</b>
-            </div>
-          </div>
-          <div className="about-copy reveal">
-            <p className="kicker">{t.aboutKicker(displayName)}</p>
-            <h2 id="about-title">{t.aboutTitle}</h2>
-            <p className="about-text">{business.about_text || t.aboutDefault(isAr ? displayName : business.name)}</p>
-            <ul className="values">
-              <li><Icon name="heart" size={18} /> {t.values[0]}</li>
-              <li><Icon name="brush" size={18} /> {t.values[1]}</li>
-              <li><Icon name="gift" size={18} /> {t.values[2]}</li>
-            </ul>
-            {business.instagram_url && (
-              <a className="link-arrow" href={business.instagram_url} target="_blank" rel="noopener noreferrer">
-                <Icon name="instagram" size={17} /> {t.seeInstagram}
-              </a>
-            )}
-          </div>
+          <div className="about-art reveal"><div className="about-photo"><Image src="/about/about-studio.png" alt="Hands pressing dried flowers into aqua resin at a workbench with blue ceramics" fill sizes="(max-width: 900px) 90vw, 460px" className="cover-img" /></div><div className="about-stamp" aria-hidden="true"><span>{t.madeByHand}</span><b lang="ar" dir="rtl">{business.arabic_name || short}</b></div></div>
+          <div className="about-copy reveal"><p className="kicker">{t.aboutKicker(displayName)}</p><h2 id="about-title">{t.aboutTitle}</h2><p className="about-text">{business.about_text || t.aboutDefault(isAr ? displayName : business.name)}</p><ul className="values"><li><Icon name="heart" size={18} /> {t.values[0]}</li><li><Icon name="brush" size={18} /> {t.values[1]}</li><li><Icon name="gift" size={18} /> {t.values[2]}</li></ul>{business.instagram_url && <a className="link-arrow" href={business.instagram_url} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={17} /> {t.seeInstagram}</a>}</div>
         </section>
-
-        {/* HOW TO ORDER */}
-        <section className="how" id="how" aria-labelledby="how-title">
-          <div className="wrap">
-            <div className="how-head reveal">
-              <p className="kicker">{t.howKicker}</p>
-              <h2 id="how-title">{t.howTitle}</h2>
-              <p className="how-lead">{t.howLead}</p>
-            </div>
-            <ol className="steps">
-              {steps.map((s, i) => (
-                <li key={s.title} className="reveal">
-                  <span className="step-num" aria-hidden="true">0{i + 1}</span>
-                  <span className={`step-ico${s.icon === "whatsapp" ? " is-wa" : ""}`}>
-                    <Icon name={s.icon} size={24} />
-                  </span>
-                  <b>{s.title}</b>
-                  <span className="step-text">{s.text}</span>
-                </li>
-              ))}
-            </ol>
-            {wa && (
-              <div className="how-cta reveal">
-                <a className="btn btn-dark" href={waLink(wa, t.wa.general(greet))} target="_blank" rel="noopener noreferrer">
-                  <Icon name="whatsapp" size={18} /> {t.startWhatsApp}
-                </a>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* CONTACT */}
-        <section className="section wrap" id="contact" aria-labelledby="contact-title">
-          <p className="kicker">{t.contactKicker}</p>
-          <h2 id="contact-title">{t.contactTitle}</h2>
-          <div className="contact-grid">
-            {wa && (
-              <a className="contact-card" href={waLink(wa, t.wa.general(greet))} target="_blank" rel="noopener noreferrer">
-                <span className="contact-ico wa"><Icon name="whatsapp" size={20} /></span>
-                <span><small>{t.labels.whatsapp}</small><span dir="ltr">{business.phone || `+${wa}`}</span></span>
-              </a>
-            )}
-            {business.instagram_url && (
-              <a className="contact-card" href={business.instagram_url} target="_blank" rel="noopener noreferrer" aria-label={t.instagramAria(greet)}>
-                <span className="contact-ico"><Icon name="instagram" size={20} /></span>
-                <span><small>{t.labels.instagram}</small><span dir="ltr">{instagramHandle(business.instagram_url)}</span></span>
-              </a>
-            )}
-            {business.facebook_url && (
-              <a className="contact-card" href={business.facebook_url} target="_blank" rel="noopener noreferrer" aria-label={t.facebookAria(greet)}>
-                <span className="contact-ico"><Icon name="facebook" size={20} /></span>
-                <span><small>{t.labels.facebook}</small>{business.name}</span>
-              </a>
-            )}
-            {business.location && (
-              <div className="contact-card">
-                <span className="contact-ico"><Icon name="pin" size={20} /></span>
-                <span><small>{t.labels.location}</small>{business.location}</span>
-              </div>
-            )}
-          </div>
-        </section>
+        <section className="how" id="how" aria-labelledby="how-title"><div className="wrap"><div className="how-head reveal"><p className="kicker">{t.howKicker}</p><h2 id="how-title">{t.howTitle}</h2><p className="how-lead">{t.howLead}</p></div><ol className="steps">{steps.map((s, i) => <li key={s.title} className="reveal"><span className="step-num" aria-hidden="true">0{i + 1}</span><span className={`step-ico${s.icon === "whatsapp" ? " is-wa" : ""}`}><Icon name={s.icon} size={24} /></span><b>{s.title}</b><span className="step-text">{s.text}</span></li>)}</ol>{wa && <div className="how-cta reveal"><a className="btn btn-dark" href={waLink(wa, t.wa.general(greet))} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> {t.startWhatsApp}</a></div>}</div></section>
+        <section className="section wrap" id="contact" aria-labelledby="contact-title"><p className="kicker">{t.contactKicker}</p><h2 id="contact-title">{t.contactTitle}</h2><div className="contact-grid">{wa && <a className="contact-card" href={waLink(wa, t.wa.general(greet))} target="_blank" rel="noopener noreferrer"><span className="contact-ico wa"><Icon name="whatsapp" size={20} /></span><span><small>{t.labels.whatsapp}</small><span dir="ltr">{business.phone || `+${wa}`}</span></span></a>}{business.instagram_url && <a className="contact-card" href={business.instagram_url} target="_blank" rel="noopener noreferrer" aria-label={t.instagramAria(greet)}><span className="contact-ico"><Icon name="instagram" size={20} /></span><span><small>{t.labels.instagram}</small><span dir="ltr">{instagramHandle(business.instagram_url)}</span></span></a>}{business.facebook_url && <a className="contact-card" href={business.facebook_url} target="_blank" rel="noopener noreferrer" aria-label={t.facebookAria(greet)}><span className="contact-ico"><Icon name="facebook" size={20} /></span><span><small>{t.labels.facebook}</small>{business.name}</span></a>}{business.location && <div className="contact-card"><span className="contact-ico"><Icon name="pin" size={20} /></span><span><small>{t.labels.location}</small>{business.location}</span></div>}</div></section>
       </main>
-
       <SiteFooter business={business} home={home} locale={locale} collections={collections} />
       <FloatingWhatsApp business={business} locale={locale} />
       {business.whatsapp_number && <ListBar locale={locale} whatsapp={business.whatsapp_number} greet={greet} />}
