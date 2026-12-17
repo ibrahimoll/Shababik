@@ -145,20 +145,23 @@
 .collection-name { font-family: var(--serif); font-size: 20px; font-weight: 600; padding-inline: 4px; line-height: 1.2; }
 .collection-count { font-size: 12.5px; color: var(--muted); padding-inline: 4px; }
 
-.collection-swipe-indicator {
-  position: absolute; right: 8px; left: auto; top: 50%; z-index: 3;
-  display: grid; place-items: center; width: 32px; height: 44px;
+/* One scroll cue for the whole category carousel — never on individual cards. */
+.collections-wrap > .collection-swipe-indicator {
+  position: absolute; top: 50%; right: 0; left: auto; z-index: 5;
+  display: grid; place-items: center; width: 38px; height: 54px;
   color: var(--accent-deep); pointer-events: none;
-  filter: drop-shadow(0 1px 2px rgba(255,255,255,.95));
-  animation: collection-swipe 1.35s ease-in-out infinite;
+  filter: drop-shadow(0 1px 3px rgba(255,255,255,.98));
+  animation: collection-swipe-nudge 1.25s ease-in-out infinite;
 }
-.collection-swipe-indicator svg { display: block; stroke-width: 2.5; }
-@keyframes collection-swipe {
-  0%, 100% { transform: translate(0, -50%); opacity: .65; }
-  50% { transform: translate(5px, -50%); opacity: 1; }
+.collections-wrap > .collection-swipe-indicator svg {
+  display: block; width: 30px; height: 30px; stroke-width: 3;
+}
+@keyframes collection-swipe-nudge {
+  0%, 100% { transform: translate(0, -50%); opacity: .72; }
+  50% { transform: translate(7px, -50%); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .collection-swipe-indicator { animation: none; opacity: .9; }
+  .collections-wrap > .collection-swipe-indicator { animation: none; opacity: 1; }
 }
 
 /* ---------- Products ---------- */
