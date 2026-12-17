@@ -21,6 +21,7 @@ interface Dict {
   collectionsKicker: string;
   collectionsTitle: string;
   collectionsLead: readonly [string, string];
+  swipeHint: string;
   pieces: (n: number) => string;
   comingSoon: string;
   featuredKicker: string;
@@ -113,6 +114,7 @@ const en: Dict = {
   collectionsKicker: "Collections",
   collectionsTitle: "Our Collections",
   collectionsLead: ["Every collection is a window — ", " — onto a different craft."] as const,
+  swipeHint: "Swipe to see more categories",
   pieces: (n: number) => `${n} ${n === 1 ? "piece" : "pieces"}`,
   comingSoon: "Coming soon",
   featuredKicker: "Featured",
@@ -265,6 +267,7 @@ const ar: Dict = {
   collectionsKicker: "المجموعات",
   collectionsTitle: "مجموعاتنا",
   collectionsLead: ["كل مجموعة هي ", " على حِرفة مختلفة."] as const,
+  swipeHint: "اسحب لرؤية المزيد من التصنيفات",
   pieces: (n) => (n === 1 ? "قطعة واحدة" : n === 2 ? "قطعتان" : n <= 10 ? `${n} قطع` : `${n} قطعة`),
   comingSoon: "قريباً",
   featuredKicker: "مختارات",

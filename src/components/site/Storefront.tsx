@@ -94,7 +94,7 @@ export function Storefront({
             <h2 id="collections-title">{t.collectionsTitle}</h2>
             <p className="lead">{t.collectionsLead[0]}<span lang="ar" dir="rtl" className="ar-inline">شبّاك</span>{t.collectionsLead[1]}</p>
             <div className="collections-wrap">
-              <div className="collections" aria-label={isAr ? "تصفّح التصنيفات أفقيًا" : "Browse categories horizontally"}>
+              <div className={`collections${collectionPages.length > 1 ? " has-more" : ""}`} aria-label={isAr ? "تصفّح التصنيفات أفقيًا" : "Browse categories horizontally"}>
                 {collectionPages.map((page, pageIndex) => (
                   <div className="collection-page" key={pageIndex}>
                     {page.map((c, itemIndex) => {
@@ -107,17 +107,13 @@ export function Storefront({
                           <span className="collection-name">{catLabel(c)}</span>
                           {secondary && <span className="collection-ar" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>{secondary}</span>}
                           <span className="collection-count">{c.items.length ? t.pieces(c.items.length) : t.comingSoon}</span>
-                          {collectionPages.length > 1 && (
-                            <span className="collection-swipe-arrow" aria-hidden="true">
-                              <Icon name="chevronRight" size={15} className="flip-rtl" />
-                            </span>
-                          )}
                         </Link>
                       );
                     })}
                   </div>
                 ))}
               </div>
+              {collectionPages.length > 1 && <p className="swipe-hint" aria-hidden="true">{t.swipeHint} <Icon name="chevronRight" size={14} className="flip-rtl" /></p>}
             </div>
           </section>
         )}
