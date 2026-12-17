@@ -118,7 +118,6 @@ export function Storefront({
                   </div>
                 ))}
               </div>
-              {collectionPages.length > 1 && <span className="collection-swipe-indicator" aria-hidden="true"><Icon name="chevronRight" size={25} /></span>}
             </div>
           </section>
         )}
