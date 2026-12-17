@@ -135,15 +135,15 @@
 .collection {
   position: relative; min-width: 0; max-width: none; display: grid; align-content: start;
   text-decoration: none; color: var(--ink); background: var(--paper);
-  border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 38px 14px 10px; gap: 2px;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 10px 14px; gap: 2px;
   transition: transform .2s, box-shadow .2s;
 }
 .collection:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(30, 53, 87, .08); }
 .collection-photo { position: relative; aspect-ratio: 1; border-radius: 12px 12px 8px 8px; overflow: hidden; margin-bottom: 10px; }
 .collection-photo .ph-arch { width: 46%; }
 .collection-photo .ph-arch span { font-size: 0; }
-.collection-name { font-family: var(--serif); font-size: 20px; font-weight: 600; padding-inline: 4px; line-height: 1.2; }
-.collection-count { font-size: 12.5px; color: var(--muted); padding-inline: 4px; }
+.collection-name { font-family: var(--serif); font-size: 20px; font-weight: 600; padding: 0 28px 0 4px; line-height: 1.2; }
+.collection-count { font-size: 12.5px; color: var(--muted); padding: 0 28px 0 4px; }
 
 /* Small per-card cue: centered on the right edge, icon only. */
 .collection-swipe-arrow {
@@ -487,7 +487,7 @@ a.contact-card:hover { border-color: var(--accent); }
 /* ---------- Collections: English + Arabic ("windows") ---------- */
 .lead { color: var(--muted); max-width: 560px; margin: 6px 0 0; }
 .ar-inline { font-family: var(--font-arabic), serif; color: var(--accent-deep); font-size: 1.15em; }
-.collection-ar { font-family: var(--font-arabic), serif; font-size: 15px; color: var(--accent-deep); padding-inline: 4px; line-height: 1.5; text-align: end; }
+.collection-ar { font-family: var(--font-arabic), serif; font-size: 15px; color: var(--accent-deep); padding: 0 28px 0 4px; line-height: 1.5; text-align: end; }
 @media (min-width: 900px) {
   .collection { flex-basis: 200px; }
 }
