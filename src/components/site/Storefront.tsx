@@ -107,6 +107,11 @@ export function Storefront({
                           <span className="collection-name">{catLabel(c)}</span>
                           {secondary && <span className="collection-ar" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>{secondary}</span>}
                           <span className="collection-count">{c.items.length ? t.pieces(c.items.length) : t.comingSoon}</span>
+                          {collectionPages.length > 1 && (
+                            <span className="collection-swipe-arrow" aria-hidden="true">
+                              <Icon name="chevronRight" size={15} className="flip-rtl" />
+                            </span>
+                          )}
                         </Link>
                       );
                     })}
