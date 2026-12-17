@@ -640,3 +640,39 @@ a.contact-card:hover { border-color: var(--accent); }
 .pd .card-actions { margin-top: 4px; grid-template-columns: 1fr auto; align-items: center; }
 .pd .card-options, .pd .opt-hint { grid-column: 1 / -1; }
 .pd .card-wa { position: static; width: 44px; height: 44px; }
+
+
+/* ---------- Mobile navigation ---------- */
+.mobile-nav-trigger {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; padding: 0; border: 1px solid var(--line);
+  border-radius: 50%; background: var(--paper); color: var(--accent-deep);
+  cursor: pointer; transition: background .18s, border-color .18s, transform .18s;
+}
+.mobile-nav-trigger:hover, .mobile-nav-trigger.is-open { background: var(--aqua-soft); border-color: var(--aqua); }
+.mobile-site-nav {
+  position: absolute; top: calc(100% + 8px); inset-inline: 16px; z-index: 45;
+  display: grid; gap: 4px; padding: 10px; border: 1px solid var(--line);
+  border-radius: 18px; background: rgba(255,255,255,.98);
+  box-shadow: 0 18px 42px rgba(30,53,87,.16);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(-7px); transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+.mobile-site-nav.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+.mobile-site-nav a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 48px; padding: 0 14px; border-radius: 12px;
+  color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600;
+}
+.mobile-site-nav a:hover, .mobile-site-nav a:focus-visible { background: var(--aqua-soft); color: var(--accent-deep); outline: none; }
+.mobile-site-nav a svg { color: var(--accent); }
+.site[dir="rtl"] .mobile-site-nav a svg { transform: scaleX(-1); }
+@media (min-width: 900px) {
+  .mobile-nav-trigger, .mobile-site-nav { display: none; }
+}
+@media (max-width: 899px) {
+  .site-header .social { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-trigger, .mobile-site-nav { transition: none; }
+}
