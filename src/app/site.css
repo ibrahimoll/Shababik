@@ -145,6 +145,12 @@
 .collection-name { font-family: var(--serif); font-size: 20px; font-weight: 600; padding-inline: 4px; line-height: 1.2; }
 .collection-count { font-size: 12.5px; color: var(--muted); padding-inline: 4px; }
 
+/* Hard guard: category cards must never show individual swipe arrows or legacy hints. */
+.collection .collection-swipe-indicator,
+.collection .collection-scroll-hint,
+.collection::before,
+.collection::after { content: none !important; display: none !important; }
+
 /* One scroll cue for the whole category carousel — never on individual cards. */
 .collections-wrap > .collection-swipe-indicator {
   position: absolute; top: 50%; right: 0; left: auto; z-index: 5;
