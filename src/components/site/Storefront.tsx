@@ -93,25 +93,27 @@ export function Storefront({
             <p className="kicker">{t.collectionsKicker}</p>
             <h2 id="collections-title">{t.collectionsTitle}</h2>
             <p className="lead">{t.collectionsLead[0]}<span lang="ar" dir="rtl" className="ar-inline">شبّاك</span>{t.collectionsLead[1]}</p>
-            <div className="collections" aria-label={isAr ? "تصفّح التصنيفات أفقيًا" : "Browse categories horizontally"}>
-              {collectionPages.map((page, pageIndex) => (
-                <div className="collection-page" key={pageIndex}>
-                  {page.map((c, itemIndex) => {
-                    const i = pageIndex * 4 + itemIndex;
-                    const cover = c.image_url ?? c.items.find((p) => p.image_url)?.image_url ?? null;
-                    const secondary = isAr ? (c.name_ar ? c.name : null) : c.name_ar;
-                    return (
-                      <Link key={c.id} href={`${productsHref}?category=${c.slug}`} className="collection">
-                        <div className="collection-photo"><ProductImage src={cover} alt={catLabel(c)} index={i + 1} sizes="(max-width: 640px) 50vw, 230px" /></div>
-                        <span className="collection-name">{catLabel(c)}</span>
-                        {secondary && <span className="collection-ar" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>{secondary}</span>}
-                        <span className="collection-count">{c.items.length ? t.pieces(c.items.length) : t.comingSoon}</span>
-                        {collectionPages.length > 1 && <span className="collection-swipe-indicator" aria-hidden="true"><Icon name="arrow" size={16} /></span>}
-                      </Link>
-                    );
-                  })}
-                </div>
-              ))}
+            <div className="collections-wrap">
+              <div className="collections" aria-label={isAr ? "تصفّح التصنيفات أفقيًا" : "Browse categories horizontally"}>
+                {collectionPages.map((page, pageIndex) => (
+                  <div className="collection-page" key={pageIndex}>
+                    {page.map((c, itemIndex) => {
+                      const i = pageIndex * 4 + itemIndex;
+                      const cover = c.image_url ?? c.items.find((p) => p.image_url)?.image_url ?? null;
+                      const secondary = isAr ? (c.name_ar ? c.name : null) : c.name_ar;
+                      return (
+                        <Link key={c.id} href={`${productsHref}?category=${c.slug}`} className="collection">
+                          <div className="collection-photo"><ProductImage src={cover} alt={catLabel(c)} index={i + 1} sizes="(max-width: 640px) 50vw, 230px" /></div>
+                          <span className="collection-name">{catLabel(c)}</span>
+                          {secondary && <span className="collection-ar" lang={isAr ? "en" : "ar"} dir={isAr ? "ltr" : "rtl"}>{secondary}</span>}
+                          <span className="collection-count">{c.items.length ? t.pieces(c.items.length) : t.comingSoon}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+              {collectionPages.length > 1 && <span className="collection-swipe-indicator" aria-hidden="true"><Icon name="arrow" size={16} /></span>}
             </div>
           </section>
         )}
