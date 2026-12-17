@@ -144,6 +144,22 @@
 .collection-name { font-family: var(--serif); font-size: 20px; font-weight: 600; padding-inline: 4px; line-height: 1.2; }
 .collection-count { font-size: 12.5px; color: var(--muted); padding-inline: 4px; }
 
+.collection-scroll-hint {
+  display: flex; align-items: center; justify-content: flex-end; gap: 9px;
+  margin-top: 4px; padding: 0 8px; color: var(--muted);
+  font-size: 13px; font-weight: 600;
+}
+.collection-scroll-hint svg { color: var(--aqua); animation: collection-nudge 1.15s ease-in-out infinite; }
+@keyframes collection-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+[dir="rtl"] .collection-scroll-hint svg { animation-name: collection-nudge-rtl; }
+@keyframes collection-nudge-rtl {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+
 /* ---------- Products ---------- */
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
 .product-card {
