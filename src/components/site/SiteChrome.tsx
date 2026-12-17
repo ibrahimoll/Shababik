@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "../Icon";
-import { LangToggle } from "./LangToggle";
+import { LangToggle, MobileNav } from "./LangToggle";
 import { SocialLinks } from "./SocialLinks";
 import { dict, greetingName, type Locale } from "@/lib/i18n";
 import { shortName, waLink } from "@/lib/whatsapp";
@@ -41,7 +41,7 @@ export function SiteHeader({ business, home, locale }: { business: PublicBusines
           <a href={anchor("contact")}>{t.nav.contact}</a>
         </nav>
         <div className="header-actions">
-          <LangToggle locale={locale} label={t.switchTo} ariaLabel={t.switchLabel} />
+          <MobileNav label={locale === "ar" ? "القائمة الرئيسية" : "Main menu"} items={[\n            { href: anchor("products"), label: t.nav.products },\n            { href: anchor("about"), label: t.nav.about },\n            { href: anchor("how"), label: locale === "ar" ? "طريقة الطلب" : "How to Order" },\n            { href: anchor("contact"), label: t.nav.contact },\n          ]} />\n          <LangToggle locale={locale} label={t.switchTo} ariaLabel={t.switchLabel} />
           <SocialLinks business={business} locale={locale} whatsapp={false} />
           {business.whatsapp_number && (
             <a
