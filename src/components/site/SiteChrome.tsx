@@ -41,7 +41,14 @@ export function SiteHeader({ business, home, locale }: { business: PublicBusines
           <a href={anchor("contact")}>{t.nav.contact}</a>
         </nav>
         <div className="header-actions">
-          <MobileNav label={locale === "ar" ? "القائمة الرئيسية" : "Main menu"} closeLabel={locale === "ar" ? "إغلاق القائمة" : "Close navigation"} items={[\n            { href: anchor("products"), label: t.nav.products },\n            { href: anchor("about"), label: t.nav.about },\n            { href: anchor("how"), label: locale === "ar" ? "طريقة الطلب" : "How to Order" },\n            { href: anchor("contact"), label: t.nav.contact },\n          ]} />\n          <LangToggle locale={locale} label={t.switchTo} ariaLabel={t.switchLabel} />
+          <MobileNav label={locale === "ar" ? "القائمة الرئيسية" : "Main menu"} closeLabel={locale === "ar" ? "إغلاق القائمة" : "Close navigation"} items={[
+            { href: anchor("products"), label: t.nav.products },
+            { href: anchor("collections"), label: t.nav.collections },
+            { href: anchor("about"), label: t.nav.about },
+            { href: anchor("how"), label: locale === "ar" ? "طريقة الطلب" : "How to Order" },
+            { href: anchor("contact"), label: t.nav.contact },
+          ]} />
+          <LangToggle locale={locale} label={t.switchTo} ariaLabel={t.switchLabel} />
           <SocialLinks business={business} locale={locale} whatsapp={false} />
           {business.whatsapp_number && (
             <a
