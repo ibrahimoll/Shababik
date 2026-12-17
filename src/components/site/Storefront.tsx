@@ -115,7 +115,7 @@ export function Storefront({
             {collectionPages.length > 1 && (
               <div className="collection-scroll-hint" aria-label={isAr ? "اسحب لرؤية المزيد من التصنيفات" : "Swipe to see more categories"}>
                 <span>{isAr ? "اسحب لرؤية المزيد" : "Swipe to see more"}</span>
-                <Icon name="arrow" size={18} className={isAr ? "" : ""} />
+                <Icon name="arrow" size={18} className="flip-rtl" />
               </div>
             )}
           </section>
